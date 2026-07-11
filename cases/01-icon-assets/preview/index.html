@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Icon Extension Preview</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #08080a;
+        color: #f7f7f8;
+        --accent: #7665ee;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(circle at 15% 0%, rgb(109 92 231 / 12%), transparent 26rem),
+          #08080a;
+      }
+
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 56px 0 72px;
+      }
+
+      header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(30px, 5vw, 52px);
+        letter-spacing: -0.04em;
+      }
+
+      header p,
+      .section-heading p {
+        color: #8f8f99;
+        line-height: 1.6;
+      }
+
+      .spec {
+        flex: none;
+        padding: 9px 12px;
+        border: 1px solid #2b2b31;
+        border-radius: 10px;
+        color: #a99cff;
+        background: #131219;
+        font: 600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      section {
+        margin-top: 28px;
+        border: 1px solid #25252a;
+        border-radius: 22px;
+        overflow: hidden;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 20px;
+        border-bottom: 1px solid #25252a;
+      }
+
+      .section-heading h2 {
+        font-size: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .card {
+        min-height: 188px;
+        padding: 24px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--icon);
+      }
+
+      .card:nth-child(3n) {
+        border-right: 0;
+      }
+
+      .card:nth-last-child(-n + 3) {
+        border-bottom: 0;
+      }
+
+      .theme-dark {
+        --surface: #0e0e11;
+        --line: #25252a;
+        --icon: #f4f4f5;
+        --muted: #7f7f88;
+      }
+
+      .theme-light {
+        --surface: #f7f7f8;
+        --line: #dedee2;
+        --icon: #17171a;
+        --muted: #707078;
+      }
+
+      .icon {
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 24px;
+      }
+
+      .icon svg {
+        width: 64px;
+        height: 64px;
+        display: block;
+        color: inherit;
+      }
+
+      .name {
+        color: var(--icon);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .meaning {
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .sizes {
+        display: flex;
+        align-items: end;
+        gap: 28px;
+        padding: 28px;
+        background: #0e0e11;
+      }
+
+      .size-item {
+        display: grid;
+        gap: 10px;
+        color: #f4f4f5;
+        font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .size-item span {
+        color: #777780;
+      }
+
+      .size-item svg {
+        display: block;
+        color: #f4f4f5;
+      }
+
+      .configurator {
+        display: grid;
+        grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+        background: #0e0e11;
+      }
+
+      .controls {
+        display: grid;
+        align-content: start;
+        gap: 22px;
+        padding: 24px;
+        border-right: 1px solid #25252a;
+      }
+
+      .control-group {
+        display: grid;
+        gap: 10px;
+      }
+
+      .control-label,
+      .control-label-row {
+        color: #b7b7bf;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .control-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      output {
+        color: #a99cff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .segmented {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid #303037;
+        border-radius: 12px;
+        background: #17171c;
+      }
+
+      .segmented button,
+      .reset {
+        min-height: 36px;
+        border: 0;
+        border-radius: 8px;
+        color: #92929c;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .segmented button[aria-pressed="true"] {
+        color: #fff;
+        background: #2b254b;
+        box-shadow: inset 0 0 0 1px #5d50be;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+
+      .select-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .select-field {
+        display: grid;
+        gap: 7px;
+        color: #85858f;
+        font-size: 11px;
+      }
+
+      select {
+        width: 100%;
+        height: 38px;
+        padding: 0 10px;
+        border: 1px solid #303037;
+        border-radius: 9px;
+        color: #f4f4f5;
+        background: #17171c;
+      }
+
+      .reset {
+        border: 1px solid #303037;
+        background: #17171c;
+      }
+
+      .reset:hover,
+      .reset:focus-visible {
+        color: #fff;
+        border-color: #5d50be;
+      }
+
+      .control-note {
+        color: #71717a;
+        font-size: 11px;
+        line-height: 1.55;
+      }
+
+      .playground {
+        min-width: 0;
+        color: var(--icon);
+        background: var(--surface);
+        transition: color 160ms ease, background 160ms ease;
+      }
+
+      .playground-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 54px;
+        padding: 0 22px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .playground-meta strong {
+        color: var(--icon);
+        font: 700 12px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .playground-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .playground-item {
+        min-height: 142px;
+        display: grid;
+        place-items: center;
+        gap: 14px;
+        padding: 22px 12px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        color: var(--icon);
+        text-align: center;
+      }
+
+      .playground-item:nth-child(3n) {
+        border-right: 0;
+      }
+
+      .playground-item:nth-last-child(-n + 3) {
+        border-bottom: 0;
+      }
+
+      .playground-item svg {
+        width: 52px;
+        height: 52px;
+        display: block;
+      }
+
+      .playground-item span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .playground-actions {
+        display: grid;
+        justify-items: center;
+        gap: 9px;
+      }
+
+      .copy-svg {
+        min-height: 30px;
+        padding: 0 11px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--icon);
+        background: color-mix(in srgb, var(--surface) 88%, var(--icon));
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .copy-svg:hover,
+      .copy-svg:focus-visible {
+        border-color: #7665ee;
+        box-shadow: inset 0 0 0 1px rgb(118 101 238 / 28%);
+      }
+
+      .copy-svg[data-copy-state="success"] {
+        color: #fff;
+        border-color: #5d50be;
+        background: #5d50be;
+      }
+
+      .copy-svg[data-copy-state="error"] {
+        color: #fff;
+        border-color: #dc5757;
+        background: #a43c3c;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #a99cff;
+        outline-offset: 2px;
+      }
+
+      @media (max-width: 760px) {
+        header,
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card:nth-child(3n) {
+          border-right: 1px solid var(--line);
+        }
+
+        .card:nth-child(2n) {
+          border-right: 0;
+        }
+
+        .card:nth-last-child(-n + 3) {
+          border-bottom: 1px solid var(--line);
+        }
+
+        .card:nth-last-child(-n + 2) {
+          border-bottom: 0;
+        }
+
+        .configurator {
+          grid-template-columns: 1fr;
+        }
+
+        .controls {
+          border-right: 0;
+          border-bottom: 1px solid #25252a;
+        }
+
+        .playground-meta {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 16px 18px;
+        }
+
+        .playground-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .playground-item:nth-child(3n) {
+          border-right: 1px solid var(--line);
+        }
+
+        .playground-item:nth-child(2n) {
+          border-right: 0;
+        }
+
+        .playground-item:nth-last-child(-n + 3) {
+          border-bottom: 1px solid var(--line);
+        }
+
+        .playground-item:nth-last-child(-n + 2) {
+          border-bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Icon Extensions</h1>
+          <p>从参考截图提取规则后生成的六枚设计开发协作图标。</p>
+        </div>
+        <div class="spec">32 × 32 · 2px · round · currentColor</div>
+      </header>
+
+      <section class="configurator" aria-labelledby="configurator-title">
+        <div class="controls">
+          <div class="control-group">
+            <div class="control-label" id="configurator-title">Theme mode</div>
+            <div class="segmented" aria-label="主题模式">
+              <button type="button" data-mode="dark" aria-pressed="true">Dark</button>
+              <button type="button" data-mode="light" aria-pressed="false">Light</button>
+            </div>
+          </div>
+
+          <label class="control-group" for="stroke-width">
+            <span class="control-label-row">
+              <span>Stroke width</span>
+              <output data-stroke-output for="stroke-width">2px</output>
+            </span>
+            <input id="stroke-width" data-stroke-width type="range" min="1" max="4" step="0.25" value="2" />
+          </label>
+
+          <div class="select-row">
+            <label class="select-field" for="line-cap">
+              <span>端点圆角</span>
+              <select id="line-cap" data-line-cap>
+                <option value="round">Round</option>
+                <option value="square">Square</option>
+                <option value="butt">Butt</option>
+              </select>
+            </label>
+            <label class="select-field" for="line-join">
+              <span>连接圆角</span>
+              <select id="line-join" data-line-join>
+                <option value="round">Round</option>
+                <option value="bevel">Bevel</option>
+                <option value="miter">Miter</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="reset" type="button" data-reset>恢复默认</button>
+          <p class="control-note">圆角配置作用于 SVG 的 stroke-linecap 与 stroke-linejoin；路径或矩形自身的几何圆角仍由源 SVG 决定。复制会保留当前 SVG 属性，粘贴到 Figma 后变量需要手动绑定或改用已绑定的组件实例。</p>
+        </div>
+
+        <div class="playground theme-dark" data-playground-surface data-mode-value="dark">
+          <div class="playground-meta">
+            <strong>Live preview</strong>
+            <span data-config-summary>Dark · 2px · round / round</span>
+          </div>
+          <div class="playground-grid" data-playground></div>
+        </div>
+      </section>
+
+      <section class="theme-dark">
+        <div class="section-heading">
+          <h2>Dark background</h2>
+          <p>参考截图的主要使用环境</p>
+        </div>
+        <div class="grid" data-grid="dark"></div>
+      </section>
+
+      <section class="theme-light">
+        <div class="section-heading">
+          <h2>Light background</h2>
+          <p>检查单色资产在浅色界面的可用性</p>
+        </div>
+        <div class="grid" data-grid="light"></div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>Size check</h2>
+          <p>以基准图标检查 24px、32px 和 48px</p>
+        </div>
+        <div class="sizes" data-sizes></div>
+      </section>
+    </main>
+
+    <script type="module">
+      const manifest = await fetch("../assets/generated/manifest.json").then((response) => response.json());
+
+      const sources = await Promise.all(
+        manifest.icons.map(async (icon) => ({
+          ...icon,
+          svg: await fetch(`../assets/generated/${icon.file}`).then((response) => response.text()),
+        })),
+      );
+
+      for (const grid of document.querySelectorAll("[data-grid]")) {
+        grid.innerHTML = sources
+          .map(
+            (icon) => `
+              <article class="card">
+                <div class="icon">${icon.svg}</div>
+                <div class="name">${icon.label} · ${icon.name}</div>
+                <div class="meaning">${icon.meaning}</div>
+              </article>
+            `,
+          )
+          .join("");
+      }
+
+      const playground = document.querySelector("[data-playground]");
+      const playgroundSurface = document.querySelector("[data-playground-surface]");
+      const strokeInput = document.querySelector("[data-stroke-width]");
+      const strokeOutput = document.querySelector("[data-stroke-output]");
+      const lineCapInput = document.querySelector("[data-line-cap]");
+      const lineJoinInput = document.querySelector("[data-line-join]");
+      const configSummary = document.querySelector("[data-config-summary]");
+      const modeButtons = [...document.querySelectorAll("[data-mode]")];
+
+      playground.innerHTML = sources
+        .map(
+          (icon) => `
+            <div class="playground-item">
+              ${icon.svg}
+              <div class="playground-actions">
+                <span>${icon.label}</span>
+                <button class="copy-svg" type="button" data-copy-svg data-icon-name="${icon.name}" aria-label="复制 ${icon.label} SVG">复制 SVG</button>
+              </div>
+            </div>
+          `,
+        )
+        .join("");
+
+      const settings = {
+        mode: "dark",
+        strokeWidth: 2,
+        lineCap: "round",
+        lineJoin: "round",
+      };
+
+      function applySettings() {
+        playgroundSurface.classList.toggle("theme-dark", settings.mode === "dark");
+        playgroundSurface.classList.toggle("theme-light", settings.mode === "light");
+        playgroundSurface.dataset.modeValue = settings.mode;
+
+        for (const svg of playground.querySelectorAll("svg")) {
+          svg.setAttribute("stroke-width", String(settings.strokeWidth));
+          svg.setAttribute("stroke-linecap", settings.lineCap);
+          svg.setAttribute("stroke-linejoin", settings.lineJoin);
+        }
+
+        for (const button of modeButtons) {
+          button.setAttribute("aria-pressed", String(button.dataset.mode === settings.mode));
+        }
+
+        strokeInput.value = String(settings.strokeWidth);
+        strokeOutput.value = `${settings.strokeWidth}px`;
+        lineCapInput.value = settings.lineCap;
+        lineJoinInput.value = settings.lineJoin;
+        configSummary.textContent = `${settings.mode === "dark" ? "Dark" : "Light"} · ${settings.strokeWidth}px · ${settings.lineCap} / ${settings.lineJoin}`;
+      }
+
+      function serializeSvg(svg) {
+        const copy = svg.cloneNode(true);
+        copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        return new XMLSerializer().serializeToString(copy);
+      }
+
+      function writeSvgWithCopyEvent(svgSource) {
+        const handleCopy = (event) => {
+          event.clipboardData.setData("text/plain", svgSource);
+          event.clipboardData.setData("text/html", svgSource);
+          event.preventDefault();
+        };
+
+        document.addEventListener("copy", handleCopy);
+        const copied = document.execCommand("copy");
+        document.removeEventListener("copy", handleCopy);
+        return copied;
+      }
+
+      async function writeSvgToClipboard(svgSource) {
+        if (writeSvgWithCopyEvent(svgSource)) {
+          return;
+        }
+
+        if (navigator.clipboard?.write && window.ClipboardItem) {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              "text/plain": new Blob([svgSource], { type: "text/plain" }),
+              "text/html": new Blob([svgSource], { type: "text/html" }),
+            }),
+          ]);
+          return;
+        }
+
+        await navigator.clipboard.writeText(svgSource);
+      }
+
+      for (const button of playground.querySelectorAll("[data-copy-svg]")) {
+        button.addEventListener("click", async () => {
+          const svg = button.closest(".playground-item").querySelector("svg");
+          const originalLabel = "复制 SVG";
+
+          try {
+            await writeSvgToClipboard(serializeSvg(svg));
+            button.dataset.copyState = "success";
+            button.textContent = "已复制";
+          } catch (error) {
+            console.error("SVG clipboard write failed", error);
+            button.dataset.copyState = "error";
+            button.textContent = "复制失败";
+          }
+
+          window.setTimeout(() => {
+            delete button.dataset.copyState;
+            button.textContent = originalLabel;
+          }, 1600);
+        });
+      }
+
+      for (const button of modeButtons) {
+        button.addEventListener("click", () => {
+          settings.mode = button.dataset.mode;
+          applySettings();
+        });
+      }
+
+      strokeInput.addEventListener("input", () => {
+        settings.strokeWidth = Number(strokeInput.value);
+        applySettings();
+      });
+
+      lineCapInput.addEventListener("change", () => {
+        settings.lineCap = lineCapInput.value;
+        applySettings();
+      });
+
+      lineJoinInput.addEventListener("change", () => {
+        settings.lineJoin = lineJoinInput.value;
+        applySettings();
+      });
+
+      document.querySelector("[data-reset]").addEventListener("click", () => {
+        Object.assign(settings, { mode: "dark", strokeWidth: 2, lineCap: "round", lineJoin: "round" });
+        applySettings();
+      });
+
+      applySettings();
+
+      const baseline = sources.find((icon) => icon.name === "smart-search");
+      document.querySelector("[data-sizes]").innerHTML = [24, 32, 48]
+        .map(
+          (size) => `
+            <div class="size-item">
+              ${baseline.svg.replace('width="32" height="32"', `width="${size}" height="${size}"`)}
+              <span>${size}px</span>
+            </div>
+          `,
+        )
+        .join("");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "setName": "Design Development Collaboration",
+  "canvas": 32,
+  "keyline": 24,
+  "strokeWidth": 2,
+  "strokeLinecap": "round",
+  "strokeLinejoin": "round",
+  "color": "currentColor",
+  "icons": [
+    {
+      "name": "smart-search",
+      "label": "智能搜索",
+      "meaning": "在搜索动作上增加智能增强含义。",
+      "file": "smart-search.svg"
+    },
+    {
+      "name": "workflow-approved",
+      "label": "流程已通过",
+      "meaning": "表达分支流程中的审批完成状态。",
+      "file": "workflow-approved.svg"
+    },
+    {
+      "name": "data-sync",
+      "label": "数据同步",
+      "meaning": "表达数据源与持续同步动作。",
+      "file": "data-sync.svg"
+    },
+    {
+      "name": "secure-share",
+      "label": "安全分享",
+      "meaning": "表达受保护的共享操作。",
+      "file": "secure-share.svg"
+    },
+    {
+      "name": "component-link",
+      "label": "组件关联",
+      "meaning": "表达两个界面组件之间已建立关系。",
+      "file": "component-link.svg"
+    },
+    {
+      "name": "release-ready",
+      "label": "发布就绪",
+      "meaning": "表达产物已经通过检查并可以交付。",
+      "file": "release-ready.svg"
+    }
+  ]
+}

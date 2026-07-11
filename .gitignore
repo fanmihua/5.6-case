@@ -1,0 +1,21 @@
+.DS_Store
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+!cases/02-personal-site/app/build/
+!cases/02-personal-site/app/build/sites-vite-plugin.mjs
+.next/
+coverage/
+
+# 本地环境与日志
+.env
+.env.*
+!.env.example
+*.log
+
+# 编辑器临时文件
+.idea/
+.vscode/
+*.swp
