@@ -9,7 +9,7 @@
 | 案例 | 主要产物 | 运行或查看方式 |
 | --- | --- | --- |
 | `01-icon-assets` | 6 枚 SVG、可配置预览、Figma 组件和双模式变量 | 本地打开预览页，或查看 Figma `5.6-case` 文件 |
-| `02-personal-site` | 高视觉个人网站、WebGL2 鼠标流体、响应式与 Sites 版本 | 独立 Vite 工程；另有公开 Sites 地址 |
+| `02-personal-site` | 高视觉个人网站、WebGL2 鼠标流体、响应式与 GitHub Pages 版本 | 独立 Vite 工程；另有公开 GitHub Pages 地址 |
 | `03-composite-component` | Figma 高级筛选工具栏、6 变体、组件属性与 Change to | 查看 Figma 组件和案例证据 |
 | `04-b2b-handoff` | FlowDesk 业务地图、状态补充、Annotation、prototype 与交接文档 | 查看 FlowDesk 整理页和仓库文档 |
 | `05-globe-dashboard` | Three.js 安全态势地球、图表联动、筛选、响应式与 Design QA | 独立 Vite 工程 |
@@ -62,9 +62,9 @@ npm run dev -- --host 0.0.0.0 --port 4173
 npm run build
 ```
 
-已发布 Sites 版本：
+已发布 GitHub Pages 版本：
 
-- [Mira Lin — Soft Matter Studio](https://mira-lin-soft-matter.fanyunyun.chatgpt.site)
+- [Mira Lin — Soft Matter Studio](https://fanmihua.github.io/mira-lin-soft-matter/)
 
 主要入口：
 
@@ -144,4 +144,4 @@ npm run build
 - Figma 文件、截图和设计内容可能包含团队资产。公开分发前请再次确认文件权限和素材授权。
 - 个人网站中的人物、项目、经历和邮箱均为虚构演示内容。
 - 地球大屏使用模拟安全数据，不代表真实生产态势。
-- Sites 地址属于当前发布环境，后续可根据需要重新部署到团队自己的账号。
+- GitHub Pages 是当前公开演示地址，其他托管测试版本不再对外开放。

@@ -21,7 +21,7 @@
 | 案例 | 主要结果 | 当前状态 | 主要输入 |
 | --- | --- | --- | --- |
 | `01-icon-assets` | 6 枚 SVG、配置预览、Figma 组件与双模式变量 | 已完成并合并 | 图标参考截图与自主概念扩展 |
-| `02-personal-site` | 高视觉个人网站、WebGL2 鼠标流体、本地版与 Sites | 已完成并合并 | 三套视觉方案与虚构作品内容 |
+| `02-personal-site` | 高视觉个人网站、WebGL2 鼠标流体、本地版与 GitHub Pages | 已完成并合并 | 三套视觉方案与虚构作品内容 |
 | `03-composite-component` | Figma 基础组件拼装、6 变体、组件属性与 Change to | 已完成并合并 | 5.6-case Figma 文件与可访问组件库 |
 | `04-b2b-handoff` | FlowDesk 业务流程、状态补充、Annotation、prototype 与交接 | 本轮完成并合并 | FlowDesk Figma 文件；开放问题待产品确认 |
 | `05-globe-dashboard` | Three.js 企业安全态势地球、图表联动与 Design QA | 已完成并合并 | 2394×1350 参考图与模拟安全数据 |
@@ -51,7 +51,7 @@
 - 根目录文档由主任务汇总维护，案例任务只维护自己的案例文档。
 - 共享内容先在案例内验证，通过审查后再进入 `shared/`。
 - B 端设计分析和前端落地属于同一个案例的两个阶段。
-- Sites 作为个人网站的对照实验；是否可执行取决于当前账号和产品入口的现场验证。
+- GitHub Pages 作为个人网站的公开演示入口，发布地址为 `https://fanmihua.github.io/mira-lin-soft-matter/`。
 - 所有测试都记录成功点、失败点、人工介入和可复核证据。
 - 多个案例可以在独立任务中并行推进；跨任务上下文通过项目文件、案例进度和 Git 提交交接。
 - 根目录项目文档与 `shared/` 保持单写者，案例任务不直接修改。

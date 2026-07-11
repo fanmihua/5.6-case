@@ -2,8 +2,8 @@
 
 ## 当前状态
 
-- 阶段：P5 Sites 公开发布和主任务整合完成
-- 完成度：内容、视觉方向、本地工程、响应式、鼠标流体核心动效、本地验证与 Sites 公开发布已完成
+- 阶段：P5 GitHub Pages 公开发布和主任务整合完成
+- 完成度：内容、视觉方向、本地工程、响应式、鼠标流体核心动效、本地验证与 GitHub Pages 公开发布已完成
 - 最近更新：2026-07-11
 
 ## 本轮目标与结果
@@ -18,8 +18,8 @@
 - 已将常驻程序化流体替换为手写 WebGL2 GPU 反馈流体：默认保持瓷白背景，鼠标移动时才注入速度与染料；轨迹使用平流、压力投影、涡度和耗散产生卷动并快速消失。
 - 根据最新反馈完成分区颜色层级：Hero 使用存在感更强的浅珊瑚橙；作品与后续区域的紫／青绿降低饱和度和不透明度，只作为背景装饰；滚动间平滑切换。
 - 为稀疏鼠标采样加入受控插值，避免断裂圆点；限制事件频率、注入队列和染料强度，避免快速移动时积累成大面积色块。
-- 使用 Sites 创建 `Mira Lin — Soft Matter Studio`，将现有 Vite 工程适配为 Cloudflare Worker 构建并完成生产部署。
-- Sites 地址：`https://mira-lin-soft-matter.fanyunyun.chatgpt.site`。部署状态为 `succeeded`；用户确认后已改为 `public`，任何持链接者均可访问。
+- 当前公开演示统一使用 [Mira Lin — Soft Matter Studio](https://fanmihua.github.io/mira-lin-soft-matter/)，页面验证返回 HTTP 200。
+- 原测试托管版本已取消公开访问，仅保留所有者权限。
 
 ## 新增或修改的文件
 
@@ -30,7 +30,7 @@
 - `app/public/evidence/`：桌面、移动端、作品区和视觉对照证据。
 - `app/design-qa.md`：视觉比较、已解决问题与最终 QA 结论。
 - `app/package.json`、`app/package-lock.json`、`app/vite.config.mjs`、`app/index.html`、`app/.gitignore`、`app/AGENTS.md`：独立工程与已确认原型规则。
-- `app/.openai/hosting.json`、`app/build/sites-vite-plugin.mjs`、`app/worker/index.js`：Sites 项目标识、部署元数据打包与 Worker 静态资源入口。
+- `app/build/sites-vite-plugin.mjs`、`app/worker/index.js`：历史部署兼容构建与 Worker 静态资源入口；仓库不包含线上项目标识。
 - `CASE.md`、`TASKS.md`、`docs/brief.md`、`docs/visual-direction.md`、`PROGRESS.md`：同步已确认方案和实际实现状态。
 
 ## 已完成的验证
@@ -44,8 +44,8 @@
 - 联系表单可填写并进入 `Message received / Thank you.` 成功状态；移动端菜单可展开并跳转作品区。
 - 当前依赖中已无 `three` 与 `@react-three/fiber`；Hero 无参考图片或材质纹理请求。
 - 当前变更全部位于 `cases/02-personal-site/`，未修改或合并 `main`。
-- Sites 构建生成 `dist/server/index.js` 与 `dist/.openai/hosting.json`；源码已推送并保存为版本 1，生产部署状态为 `succeeded`。
-- 公开访问策略更新为 revision 2；线上地址验证返回 HTTP/2 200。
+- GitHub Pages 地址 `https://fanmihua.github.io/mira-lin-soft-matter/` 验证返回 HTTP 200，页面标题和内容与 Mira Lin 个人网站一致。
+- 原测试托管站点访问范围已从公开调整为仅所有者可访问。
 
 ## 视觉证据
 
@@ -70,7 +70,7 @@
 
 ## 下一步
 
-主任务可读取本文件和 `app/design-qa.md` 汇总本地与 Sites 流程。若继续迭代，优先进行真实移动设备 GPU 时间和触摸手感测试。
+主任务可读取本文件和 `app/design-qa.md` 汇总本地与 GitHub Pages 流程。若继续迭代，优先进行真实移动设备 GPU 时间和触摸手感测试。
 
 ## 交付状态
 
